@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import ScrambleTeamCards from '@/components/tournament/ScrambleTeamCards';
+import MutualBirdiePrompt from '@/components/games/MutualBirdiePrompt';
 import { useNavigate, useLocation } from 'react-router-dom';
 import TestRoundBanner from '@/components/tournament/TestRoundBanner';
 import { useApp } from '../contexts/AppContext';
@@ -999,6 +1000,8 @@ const ActiveRound: React.FC = () => {
           return <Progress value={(scored / 18) * 100} className="h-1 mt-2 bg-muted-foreground/20" />;
         })()}
       </div>
+
+      <MutualBirdiePrompt round={currentRound} hole={activeHole} isReadOnly={isReadOnly} updateGameData={updateGameData} />
 
       {/* Stockton 6's Team Setup - Show at stretch starts if teams not set */}
       {!isReadOnly && stockton6Game && stockton6NeedsSetup && (() => {

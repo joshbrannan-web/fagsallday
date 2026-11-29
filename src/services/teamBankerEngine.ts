@@ -1,5 +1,6 @@
 import { Round, GameSettings, GameResult, Player } from "../types";
 import { calculateStrokesReceived } from "./gameEngine";
+import { isMutualBirdie, isMutualBirdieMultiplierOn } from "../lib/mutualBirdie";
 import { getPlayedHoles, getPlayOrder, getHoleByPlayOrder } from "../lib/holeOrder";
 
 // Types
@@ -229,7 +230,11 @@ export const calculateTeamBanker = (round: Round, game: GameSettings): GameResul
       let scoreMultiplier = 1;
       if (eagleMultiplier > 1 && bestToPar <= -2) {
         scoreMultiplier = eagleMultiplier;
-      } else if (birdieMultiplier > 1 && bestToPar === -1) {
+      } else if (
+        birdieMultiplier > 1 && bestToPar === -1 &&
+        (!isMutualBirdie(teamA.map(pid => holeScores[pid]), teamB.map(pid => holeScores[pid]), hole.par) ||
+          isMutualBirdieMultiplierOn(holeMultData))
+      ) {
         scoreMultiplier = birdieMultiplier;
       }
 

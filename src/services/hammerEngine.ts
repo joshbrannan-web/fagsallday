@@ -1,4 +1,5 @@
 import { Round, GameSettings, GameResult, Player } from "../types";
+import { isMutualBirdie, isMutualBirdieMultiplierOn } from "../lib/mutualBirdie";
 import { getAbsoluteHoleStrokes } from "./gameEngine";
 import { getPlayedHoles, getPlayOrder, getHoleByPlayOrder } from "../lib/holeOrder";
 
@@ -280,7 +281,11 @@ export const calculateHammerHole = (
   const toPar = winningLowGross - holeData.par;
   let mult = 1;
   if (eagleMult > 1 && toPar <= -2) mult = eagleMult;
-  else if (birdieMult > 1 && toPar === -1) mult = birdieMult;
+  else if (
+    birdieMult > 1 && toPar === -1 &&
+    (!isMutualBirdie(teams.teamA.map(pid => scores[pid]), teams.teamB.map(pid => scores[pid]), holeData.par) ||
+      isMutualBirdieMultiplierOn(round.gameData?.[game.id]?.[hole]))
+  ) mult = birdieMult;
 
   const potAfterMultipliers = potBeforeMultipliers * mult;
 
