@@ -4,7 +4,7 @@ import { getPlayedHoles, getPlayOrder, getHoleByPlayOrder } from "../lib/holeOrd
 
 // Type for stretch numbers
 export type SixesStretch = 1 | 2 | 3 | 4 | 5 | 6;
-export type SixesMode = 'sixes' | 'threes';
+export type SixesMode = 'sixes' | 'threes' | 'nines';
 
 const roundStart = (round: Round): number => (round as any).startHole || 1;
 
@@ -12,7 +12,7 @@ const roundStart = (round: Round): number => (round as any).startHole || 1;
 // 6's mode: 3 stretches of 6 played holes; 3's mode: 6 stretches of 3 played holes.
 export const getStretchHolesForMode = (stretch: SixesStretch, mode: SixesMode = 'sixes', startHole: number = 1): number[] => {
   const played = getPlayedHoles(startHole);
-  const size = mode === 'threes' ? 3 : 6;
+  const size = mode === 'nines' ? 9 : mode === 'threes' ? 3 : 6;
   const startIdx = (stretch - 1) * size;
   return played.slice(startIdx, startIdx + size);
 };
@@ -35,53 +35,50 @@ export const THREES_STRETCH_HOLES: { [key: number]: number[] } = {
 // Get stretch number (1-based) for a hole given the round's mode and startHole.
 export const getSixesStretchForHole = (hole: number, mode: SixesMode = 'sixes', startHole: number = 1): SixesStretch => {
   const pos = getPlayOrder(hole, startHole);
-  if (mode === 'threes') {
-    return (Math.floor((pos - 1) / 3) + 1) as SixesStretch;
-  }
-  return (Math.floor((pos - 1) / 6) + 1) as SixesStretch;
+  return (Math.floor((pos - 1) / getHolesPerStretch(mode)) + 1) as SixesStretch;
 };
 
 // Is this the first played hole of any stretch?
 export const isSixesStretchStartHole = (hole: number, mode: SixesMode = 'sixes', startHole: number = 1): boolean => {
   const pos = getPlayOrder(hole, startHole);
-  const size = mode === 'threes' ? 3 : 6;
+  const size = mode === 'nines' ? 9 : mode === 'threes' ? 3 : 6;
   return ((pos - 1) % size) === 0;
 };
 
 // Is this the last played hole of any stretch?
 export const isSixesStretchEndHole = (hole: number, mode: SixesMode = 'sixes', startHole: number = 1): boolean => {
   const pos = getPlayOrder(hole, startHole);
-  const size = mode === 'threes' ? 3 : 6;
+  const size = mode === 'nines' ? 9 : mode === 'threes' ? 3 : 6;
   return (pos % size) === 0;
 };
 
 // Physical hole number of a stretch's first played hole.
 export const getStretchStartHole = (stretch: SixesStretch, mode: SixesMode = 'sixes', startHole: number = 1): number => {
-  const size = mode === 'threes' ? 3 : 6;
+  const size = mode === 'nines' ? 9 : mode === 'threes' ? 3 : 6;
   const pos = (stretch - 1) * size + 1;
   return getHoleByPlayOrder(pos, startHole);
 };
 
 // Physical hole number of a stretch's last played hole.
 export const getStretchEndHole = (stretch: SixesStretch, mode: SixesMode = 'sixes', startHole: number = 1): number => {
-  const size = mode === 'threes' ? 3 : 6;
+  const size = mode === 'nines' ? 9 : mode === 'threes' ? 3 : 6;
   const pos = stretch * size;
   return getHoleByPlayOrder(pos, startHole);
 };
 
 // Get holes per stretch
 export const getHolesPerStretch = (mode: SixesMode = 'sixes'): number => {
-  return mode === 'threes' ? 3 : 6;
+  return mode === 'nines' ? 9 : mode === 'threes' ? 3 : 6;
 };
 
 // Get total number of stretches
 export const getTotalStretches = (mode: SixesMode = 'sixes'): number => {
-  return mode === 'threes' ? 6 : 3;
+  return mode === 'nines' ? 2 : mode === 'threes' ? 6 : 3;
 };
 
 // Get all stretch numbers for a mode
 export const getAllStretches = (mode: SixesMode = 'sixes'): SixesStretch[] => {
-  return mode === 'threes' ? [1, 2, 3, 4, 5, 6] : [1, 2, 3];
+  return mode === 'nines' ? [1, 2] : mode === 'threes' ? [1, 2, 3, 4, 5, 6] : [1, 2, 3];
 };
 
 // Get team assignment from gameData

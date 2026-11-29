@@ -42,7 +42,7 @@ export enum GameType {
 
 // Hammer game types
 export type HammerVariant = 'team' | 'lr';
-export type HammerSegmentLength = 3 | 6 | 18;
+export type HammerSegmentLength = 3 | 6 | 9 | 18;
 
 // Stored in gameData[gameId][holeNumber]
 export interface HammerHoleState {
@@ -175,7 +175,7 @@ export interface GameSettings {
     };
     // Team Banker game config
     teamBanker?: {
-      mode: 'eighteen' | 'sixes' | 'threes'; // team rotation frequency
+      mode: 'eighteen' | 'nines' | 'sixes' | 'threes' | 'nines'; // team rotation frequency
       useSecondBallTiebreaker: boolean;
     };
     // Sixes Low Ball / High Ball config
@@ -188,12 +188,12 @@ export interface GameSettings {
     sixes?: {
       useSecondBallTiebreaker: boolean; // Use 2nd ball to break 1st ball ties
       allowPresses?: boolean; // Enable/disable press option (double-or-nothing when dormie)
-      mode?: 'sixes' | 'threes'; // 'sixes' = 3 stretches of 6 holes, 'threes' = 6 stretches of 3 holes
+      mode?: 'sixes' | 'threes' | 'nines'; // 'sixes' = 3 stretches of 6 holes, 'threes' = 6 stretches of 3 holes
     };
     // Hammer game config
     hammer?: {
       variant: 'team' | 'lr'; // Team Hammer 2v2 segmented OR LR (per-hole teams)
-      segmentLength?: 3 | 6 | 18; // Team Hammer only
+      segmentLength?: 3 | 6 | 9 | 18; // Team Hammer only
       useSecondBallTiebreaker?: boolean; // If 1st balls tie, compare 2nd balls (2v2 only)
     };
     // Universal handicap configuration (not for Stockton 6's - it has its own logic)
@@ -212,7 +212,7 @@ export interface SixesTeamAssignment {
   useSecondBallTiebreaker: boolean;
   handicapMode: 'absolute' | 'relative'; // Which stroke calculation mode to use
   allowPresses: boolean; // Enable/disable press option
-  mode: 'sixes' | 'threes'; // Game mode
+  mode: 'sixes' | 'threes' | 'nines'; // Game mode
   locked: boolean;
 }
 

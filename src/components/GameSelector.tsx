@@ -518,6 +518,32 @@ const GameSelector = ({ players, selectedGames, onGamesChange, isTournamentMode 
                   </div>
                 )}
 
+                {game.type === GameType.SIXES && (
+                  <div className="space-y-2 pt-2 border-t border-border/50">
+                    <Label className="text-sm font-medium">Team Rotation</Label>
+                    <RadioGroup
+                      value={selectedGame.config.sixes?.mode ?? 'sixes'}
+                      onValueChange={(value: 'sixes' | 'threes' | 'nines') => updateGameConfigDeep(selectedGame.id, (g) => ({
+                        ...g, config: { ...g.config, sixes: { ...g.config.sixes, useSecondBallTiebreaker: g.config.sixes?.useSecondBallTiebreaker ?? false, mode: value } },
+                      }))}
+                      className="flex flex-wrap gap-3"
+                    >
+                      <div className="flex items-center space-x-2">
+                        <RadioGroupItem value="threes" id={`sixes-mode-3-${selectedGame.id}`} />
+                        <Label htmlFor={`sixes-mode-3-${selectedGame.id}`} className="font-normal cursor-pointer">3 holes</Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <RadioGroupItem value="sixes" id={`sixes-mode-6-${selectedGame.id}`} />
+                        <Label htmlFor={`sixes-mode-6-${selectedGame.id}`} className="font-normal cursor-pointer">6 holes</Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <RadioGroupItem value="nines" id={`sixes-mode-9-${selectedGame.id}`} />
+                        <Label htmlFor={`sixes-mode-9-${selectedGame.id}`} className="font-normal cursor-pointer">9 holes</Label>
+                      </div>
+                    </RadioGroup>
+                  </div>
+                )}
+
                 {/* Low Ball / High Ball */}
                 {game.type === GameType.SIXES_HI_LO && (
                   <div className="space-y-4 pt-2 border-t border-border/50">
@@ -770,16 +796,20 @@ const GameSelector = ({ players, selectedGames, onGamesChange, isTournamentMode 
                           <Label className="text-sm font-medium">Rotation Mode</Label>
                           <RadioGroup
                             value={selectedGame.config.teamBanker?.mode || 'sixes'}
-                            onValueChange={(value: 'eighteen' | 'sixes' | 'threes') => {
+                            onValueChange={(value: 'eighteen' | 'nines' | 'sixes' | 'threes') => {
                               updateGameConfigDeep(selectedGame.id, (g) => ({
-                                ...g, config: { ...g.config, teamBanker: { ...g.config.teamBanker!, mode: value, useSecondBallTiebreaker: g.config.teamBanker?.useSecondBallTiebreaker ?? false } }
+                                ...g, config: { ...g.config, teamBanker: { ...g.config.teamBanker, mode: value, useSecondBallTiebreaker: g.config.teamBanker?.useSecondBallTiebreaker ?? false } }
                               }));
                             }}
-                            className="flex gap-3"
+                            className="flex flex-wrap gap-3"
                           >
                             <div className="flex items-center space-x-2">
                               <RadioGroupItem value="eighteen" id={`tb-mode-18-${selectedGame.id}`} />
                               <Label htmlFor={`tb-mode-18-${selectedGame.id}`} className="font-normal cursor-pointer">18 Holes</Label>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <RadioGroupItem value="nines" id={`tb-mode-9-${selectedGame.id}`} />
+                              <Label htmlFor={`tb-mode-9-${selectedGame.id}`} className="font-normal cursor-pointer">9's</Label>
                             </div>
                             <div className="flex items-center space-x-2">
                               <RadioGroupItem value="sixes" id={`tb-mode-6-${selectedGame.id}`} />
@@ -804,7 +834,7 @@ const GameSelector = ({ players, selectedGames, onGamesChange, isTournamentMode 
                             checked={selectedGame.config.teamBanker?.useSecondBallTiebreaker ?? false}
                             onCheckedChange={(checked) => {
                               updateGameConfigDeep(selectedGame.id, (g) => ({
-                                ...g, config: { ...g.config, teamBanker: { ...g.config.teamBanker!, mode: g.config.teamBanker?.mode ?? 'sixes', useSecondBallTiebreaker: checked } }
+                                ...g, config: { ...g.config, teamBanker: { ...g.config.teamBanker, mode: g.config.teamBanker?.mode ?? 'sixes', useSecondBallTiebreaker: checked } }
                               }));
                             }}
                           />
@@ -874,10 +904,10 @@ const GameSelector = ({ players, selectedGames, onGamesChange, isTournamentMode 
                               value={String(selectedGame.config.hammer?.segmentLength ?? 18)}
                               onValueChange={(value) => {
                                 updateGameConfigDeep(selectedGame.id, (g) => ({
-                                  ...g, config: { ...g.config, hammer: { ...(g.config.hammer || { variant: 'team' }), variant: g.config.hammer?.variant ?? 'team', segmentLength: Number(value) as 3 | 6 | 18 } }
+                                  ...g, config: { ...g.config, hammer: { ...(g.config.hammer || { variant: 'team' }), variant: g.config.hammer?.variant ?? 'team', segmentLength: Number(value) as 3 | 6 | 9 | 18 } }
                                 }));
                               }}
-                              className="flex gap-3"
+                              className="flex flex-wrap gap-3"
                             >
                               <div className="flex items-center space-x-2">
                                 <RadioGroupItem value="3" id={`hammer-seg-3-${selectedGame.id}`} />
@@ -886,6 +916,10 @@ const GameSelector = ({ players, selectedGames, onGamesChange, isTournamentMode 
                               <div className="flex items-center space-x-2">
                                 <RadioGroupItem value="6" id={`hammer-seg-6-${selectedGame.id}`} />
                                 <Label htmlFor={`hammer-seg-6-${selectedGame.id}`} className="font-normal cursor-pointer">6 holes</Label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <RadioGroupItem value="9" id={`hammer-seg-9-${selectedGame.id}`} />
+                                <Label htmlFor={`hammer-seg-9-${selectedGame.id}`} className="font-normal cursor-pointer">9 holes</Label>
                               </div>
                               <div className="flex items-center space-x-2">
                                 <RadioGroupItem value="18" id={`hammer-seg-18-${selectedGame.id}`} />

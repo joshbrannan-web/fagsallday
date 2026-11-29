@@ -48,7 +48,7 @@ const StretchCard: React.FC<{ data: StretchData; round: Round; unitValue: number
   const teamBNames = assignment.teamB.map(getPlayerName).join(' & ');
   
   const stretchHoles = getStretchName(stretch, mode);
-  const holesPerStretch = mode === 'threes' ? 3 : 6;
+  const holesPerStretch = mode === 'nines' ? 9 : mode === 'threes' ? 3 : 6;
   
   const isComplete = result?.complete || false;
   const teamAWins = result?.teamAWins || 0;
@@ -339,7 +339,7 @@ const RoundTotalsFooter: React.FC<{
 const SixesMatchSummary: React.FC<SixesMatchSummaryProps> = ({ round, game }) => {
   const mode = getSixesMode(round.gameData, game.id);
   const stretches = getAllStretches(mode);
-  const gameModeLabel = mode === 'threes' ? "3's" : "6's";
+  const gameModeLabel = mode === 'nines' ? "9's" : mode === 'threes' ? "3's" : "6's";
   
   const stretchData: StretchData[] = stretches.map(stretch => ({
     stretch,

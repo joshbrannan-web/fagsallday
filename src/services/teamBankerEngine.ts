@@ -4,7 +4,7 @@ import { isMutualBirdie, isMutualBirdieMultiplierOn } from "../lib/mutualBirdie"
 import { getPlayedHoles, getPlayOrder, getHoleByPlayOrder } from "../lib/holeOrder";
 
 // Types
-export type TeamBankerMode = 'eighteen' | 'sixes' | 'threes';
+export type TeamBankerMode = 'eighteen' | 'nines' | 'sixes' | 'threes';
 export type TeamBankerStretch = 1 | 2 | 3 | 4 | 5 | 6;
 
 // Team assignment metadata interface
@@ -25,6 +25,7 @@ const roundStart = (round: Round): number => (round as any).startHole || 1;
 
 const stretchSize = (mode: TeamBankerMode): number => {
   if (mode === 'eighteen') return 18;
+  if (mode === 'nines') return 9;
   if (mode === 'threes') return 3;
   return 6;
 };
@@ -59,12 +60,14 @@ export const getTeamBankerStretchStartHole = (stretch: TeamBankerStretch, mode: 
 
 export const getTeamBankerTotalStretches = (mode: TeamBankerMode): number => {
   if (mode === 'eighteen') return 1;
+  if (mode === 'nines') return 2;
   if (mode === 'threes') return 6;
   return 3;
 };
 
 export const getTeamBankerAllStretches = (mode: TeamBankerMode): TeamBankerStretch[] => {
   if (mode === 'eighteen') return [1];
+  if (mode === 'nines') return [1, 2];
   if (mode === 'threes') return [1, 2, 3, 4, 5, 6];
   return [1, 2, 3];
 };

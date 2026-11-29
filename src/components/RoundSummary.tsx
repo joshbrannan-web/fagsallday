@@ -105,7 +105,7 @@ const getGameConfigDetails = (game: GameSettings, gameData?: Record<string, any>
       const eMult = tbData._META_EAGLE_MULT ?? config.eagleMultiplier ?? 1;
       if (eMult > 1) details.push(`Eagle: ${eMult}x`);
       const tbMode = tbData._META_MODE ?? config.teamBanker?.mode ?? 'sixes';
-      details.push(`Rotation: ${tbMode === 'eighteen' ? '18 Holes' : tbMode === 'threes' ? "3's" : "6's"}`);
+      details.push(`Rotation: ${tbMode === 'eighteen' ? '18 Holes' : tbMode === 'nines' ? "9's" : tbMode === 'threes' ? "3's" : "6's"}`);
     }
   }
   
@@ -122,7 +122,7 @@ const getGameConfigDetails = (game: GameSettings, gameData?: Record<string, any>
     const variant = config.hammer.variant;
     if (variant === 'team') {
       const seg = config.hammer.segmentLength ?? 6;
-      details.push(`Variant: Team Hammer (${seg === 18 ? '18 Holes' : seg === 3 ? "3's" : "6's"})`);
+      details.push(`Variant: Team Hammer (${seg === 18 ? '18 Holes' : seg === 9 ? "9's" : seg === 3 ? "3's" : "6's"})`);
     } else {
       details.push('Variant: LR Hammer');
     }

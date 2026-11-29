@@ -5,7 +5,7 @@ import { getPlayedHoles, getPlayOrder, getHoleByPlayOrder } from "../lib/holeOrd
 
 // ---- Segment helpers (Team Hammer) ----
 
-export type HammerSegmentLength = 3 | 6 | 18;
+export type HammerSegmentLength = 3 | 6 | 9 | 18;
 
 const roundStart = (round: Round): number => (round as any).startHole || 1;
 
