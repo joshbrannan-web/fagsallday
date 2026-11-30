@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import ScrambleTeamCards from '@/components/tournament/ScrambleTeamCards';
+import MutualBirdiePrompt from '@/components/games/MutualBirdiePrompt';
 import { useNavigate, useLocation } from 'react-router-dom';
 import TestRoundBanner from '@/components/tournament/TestRoundBanner';
 import { useApp } from '../contexts/AppContext';
@@ -1008,6 +1009,8 @@ const ActiveRound: React.FC = () => {
         })()}
       </div>
 
+      <MutualBirdiePrompt round={currentRound} hole={activeHole} isReadOnly={isReadOnly} updateGameData={updateGameData} />
+
       {/* Stockton 6's Team Setup - Show at stretch starts if teams not set */}
       {!isReadOnly && stockton6Game && stockton6NeedsSetup && (() => {
         const stretch = getStretchForHole(activeHole, roundStartHole) as 1 | 2 | 3;
@@ -1063,7 +1066,6 @@ const ActiveRound: React.FC = () => {
         
         // Gather previous stretch teams for auto-rotation
         const previousStretchTeams: { teamA: string[]; teamB: string[] }[] = [];
-        const totalStretches = mode === 'threes' ? 6 : 3;
         for (let s = 1; s < stretch; s++) {
           const prevTeams = getSixesTeamAssignment(currentRound.gameData, sixesGame.id, s as 1|2|3|4|5|6, mode, roundStartHole);
           if (prevTeams) {

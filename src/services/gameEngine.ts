@@ -3,6 +3,7 @@ import { calculateStockton6 } from "./stockton6Engine";
 import { calculateSixes } from "./sixesEngine";
 import { calculateSixesHiLo } from "./sixesHiLoEngine";
 import { calculateTeamBanker } from "./teamBankerEngine";
+import { isGrossBirdie, isMutualBirdieMultiplierOn } from "../lib/mutualBirdie";
 import { calculateHammer } from "./hammerEngine";
 import { getPlayHalf, getFrontNineHoles, getBackNineHoles, getPlayedHoles, getPlayOrder, isInLastNPlayed, TOTAL_HOLES } from "../lib/holeOrder";
 
@@ -601,14 +602,14 @@ export const calculateBanker = (round: Round, game: GameSettings): GameResult =>
     if (typeof bankerGross !== "number") continue;
 
     // Get base multiplier for banker (support both formats)
-    let bankerBaseMultiplier = holeBankerData["_META_BANKER_MULT"] || holeBankerData.bankerMultiplier || 1;
+    let bankerHoleMultiplier = holeBankerData["_META_BANKER_MULT"] || holeBankerData.bankerMultiplier || 1;
 
     // Apply score-based multipliers
     const bankerToPar = bankerGross - holeData.par;
     if (eagleMultiplier > 1 && bankerToPar <= -2) {
-      bankerBaseMultiplier *= eagleMultiplier;
+      bankerHoleMultiplier *= eagleMultiplier;
     } else if (birdieMultiplier > 1 && bankerToPar === -1) {
-      bankerBaseMultiplier *= birdieMultiplier;
+      bankerHoleMultiplier *= birdieMultiplier;
     }
 
     // Calculate against each non-banker player
@@ -668,12 +669,17 @@ export const calculateBanker = (round: Round, game: GameSettings): GameResult =>
       if (typeof playerMultiplier !== "number") playerMultiplier = 1;
 
       // Apply score-based multipliers for player too
+      // Mutual gross birdie in this matchup voids the birdie multiplier unless the group said Yes
+      const voidMutualBirdie = birdieMultiplier > 1
+        && isGrossBirdie(bankerGross, holeData.par) && isGrossBirdie(playerGross, holeData.par)
+        && !isMutualBirdieMultiplierOn(holeBankerData);
       const playerToPar = playerGross - holeData.par;
       if (eagleMultiplier > 1 && playerToPar <= -2) {
         playerMultiplier *= eagleMultiplier;
-      } else if (birdieMultiplier > 1 && playerToPar === -1) {
+      } else if (birdieMultiplier > 1 && playerToPar === -1 && !voidMutualBirdie) {
         playerMultiplier *= birdieMultiplier;
       }
+      const bankerBaseMultiplier = voidMutualBirdie ? bankerHoleMultiplier / birdieMultiplier : bankerHoleMultiplier;
 
       // For Bloody Banker on the final 3 played holes: custom stake becomes the BASE BET
       // Formula: Base Bet × Banker Multiplier (Double All) × Player Multiplier = Final Bet
@@ -2097,9 +2103,12 @@ export const calculateAggregatedHolePnL = (round: Round): Record<number, Record<
             
             // Apply score-based multipliers for banker
             const bankerToPar = bankerScore - hole.par;
+            const voidMutualBirdie = birdieMultiplier > 1
+              && isGrossBirdie(bankerScore, hole.par) && isGrossBirdie(playerScore, hole.par)
+              && !isMutualBirdieMultiplierOn(holeData);
             if (eagleMultiplier > 1 && bankerToPar <= -2) {
               effectiveBankerMult *= eagleMultiplier;
-            } else if (birdieMultiplier > 1 && bankerToPar === -1) {
+            } else if (birdieMultiplier > 1 && bankerToPar === -1 && !voidMutualBirdie) {
               effectiveBankerMult *= birdieMultiplier;
             }
             
@@ -2107,7 +2116,7 @@ export const calculateAggregatedHolePnL = (round: Round): Record<number, Record<
             const playerToPar = playerScore - hole.par;
             if (eagleMultiplier > 1 && playerToPar <= -2) {
               playerMult *= eagleMultiplier;
-            } else if (birdieMultiplier > 1 && playerToPar === -1) {
+            } else if (birdieMultiplier > 1 && playerToPar === -1 && !voidMutualBirdie) {
               playerMult *= birdieMultiplier;
             }
             
@@ -2306,13 +2315,13 @@ export const calculateBloodyBankerPnL = (
     const bankerGross = holeScores[bankerId];
     if (typeof bankerGross !== "number") continue;
 
-    let bankerBaseMultiplier = holeBankerData["_META_BANKER_MULT"] || holeBankerData.bankerMultiplier || 1;
+    let bankerHoleMultiplier = holeBankerData["_META_BANKER_MULT"] || holeBankerData.bankerMultiplier || 1;
 
     const bankerToPar = bankerGross - holeData.par;
     if (eagleMultiplier > 1 && bankerToPar <= -2) {
-      bankerBaseMultiplier *= eagleMultiplier;
+      bankerHoleMultiplier *= eagleMultiplier;
     } else if (birdieMultiplier > 1 && bankerToPar === -1) {
-      bankerBaseMultiplier *= birdieMultiplier;
+      bankerHoleMultiplier *= birdieMultiplier;
     }
 
     players.forEach((p) => {
@@ -2344,12 +2353,17 @@ export const calculateBloodyBankerPnL = (
       let playerMultiplier = holeBankerData[p.id] || holeBankerData.playerMultipliers?.[p.id] || 1;
       if (typeof playerMultiplier !== "number") playerMultiplier = 1;
 
+      // Mutual gross birdie in this matchup voids the birdie multiplier unless the group said Yes
+      const voidMutualBirdie = birdieMultiplier > 1
+        && isGrossBirdie(bankerGross, holeData.par) && isGrossBirdie(playerGross, holeData.par)
+        && !isMutualBirdieMultiplierOn(holeBankerData);
       const playerToPar = playerGross - holeData.par;
       if (eagleMultiplier > 1 && playerToPar <= -2) {
         playerMultiplier *= eagleMultiplier;
-      } else if (birdieMultiplier > 1 && playerToPar === -1) {
+      } else if (birdieMultiplier > 1 && playerToPar === -1 && !voidMutualBirdie) {
         playerMultiplier *= birdieMultiplier;
       }
+      const bankerBaseMultiplier = voidMutualBirdie ? bankerHoleMultiplier / birdieMultiplier : bankerHoleMultiplier;
 
       const effectiveMultiplier = bankerBaseMultiplier * playerMultiplier;
       const payout = unit * effectiveMultiplier;

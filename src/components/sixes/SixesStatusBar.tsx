@@ -41,7 +41,7 @@ const SixesStatusBar: React.FC<SixesStatusBarProps> = ({ round, game, activeHole
   const teamBNames = teamB.map(getPlayerName);
   
   const stretchHoles = getStretchName(stretch, mode);
-  const gameModeLabel = mode === 'threes' ? "3's" : "6's";
+  const gameModeLabel = mode === 'nines' ? "9's" : mode === 'threes' ? "3's" : "6's";
 
   // Determine which team can press (is dormie and doesn't have an active press already)
   const canTeamAPress = allowPresses && dormieStatus?.teamADormie && 

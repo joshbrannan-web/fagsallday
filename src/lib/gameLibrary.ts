@@ -94,7 +94,7 @@ export const GAME_LIBRARY: GameLibraryItem[] = [
   },
   {
     type: GameType.SIXES,
-    name: "6's or 3's",
+    name: "6's / 3's / 9's",
     description: "2v2 match play: lowest ball wins each hole. Most holes won per stretch takes the bet.",
     icon: "🎲",
     defaultUnitStake: 10,
@@ -151,7 +151,7 @@ export const GAME_DETAILS: Record<string, { howItWorks: string; idealPlayers: st
   [GameType.OPEN_BETTING]: { howItWorks: "Manually track any side bet between players — closest to pin, longest drive, or any custom wager you agree on.", idealPlayers: "Any group size", examplePayout: "Whatever you agree on!" },
   [GameType.WOLF]: { howItWorks: "Rotating 'Wolf' picks one partner after watching tee shots, or goes Lone Wolf against the whole field for double points. Blind Lone Wolf (declared before anyone tees off) pays double again. Every opponent wagers separately, so bigger groups mean bigger swings.", idealPlayers: "4-8 players", examplePayout: "$1/point, 4 players: Lone Wolf win = $6 ($2 from each of 3)" },
   [GameType.NINE_POINTS]: { howItWorks: "9 points split each hole among 3 players: 5 for best net, 3 for second, 1 for worst. At the end, points are compared and differences settled up between players. Optional Home Run rule: win a hole outright by 2+ net strokes to sweep all 9 points.", idealPlayers: "Exactly 3 players", examplePayout: "$1/point: 36-point target over 18" },
-  [GameType.SIXES]: { howItWorks: "2v2 teams rotate every 6 holes (or every 3). Lowest ball wins each hole. Team winning the most holes in a stretch wins the bet.", idealPlayers: "Exactly 4 players", examplePayout: "$10/stretch: win 4 holes vs 2 = $20" },
+  [GameType.SIXES]: { howItWorks: "2v2 teams rotate every 3, 6, or 9 holes. Lowest ball wins each hole. Team winning the most holes in a stretch wins the bet.", idealPlayers: "Exactly 4 players", examplePayout: "$10/stretch: win 4 holes vs 2 = $20" },
   [GameType.TEAM_BANKER]: { howItWorks: "2v2 team version of Banker. All players choose multipliers. Team with the best combined net score wins, applying multipliers to the result.", idealPlayers: "Exactly 4 players", examplePayout: "$3 unit: team multipliers amplify" },
   [GameType.SIXES_HI_LO]: { howItWorks: "Players are ordered A, B, C, D. 6's: A+B vs C+D (1-6), A+C vs B+D (7-12), A+D vs B+C (13-18). 9's: A+B vs C+D front, A+C vs B+D back. 18: A+B vs C+D all round. Each hole, the better low ball wins 1 point and the better high ball wins 1 point. Tied points carry to the next hole like skins (optionally reset when partners rotate). Pay per point overall, or a flat bet per stretch.", idealPlayers: "Exactly 4 players (order = A, B, C, D)", examplePayout: "$1/pt: win a stretch 8–4 = +$4 each" },
   [GameType.HAMMER]: { howItWorks: "Each hole starts at the base bet. Either team can throw the Hammer to double the stakes — the other team must accept or throw it back (doubling again). Lowest net ball wins; ties push and reset. Team Hammer = fixed 2v2 teams per segment. LR Hammer = pick teams each hole (2v2 with 4 players, or 2v1 with 3).", idealPlayers: "3-4 players", examplePayout: "$5 base + 2 throws = $20/player. Birdie 3x = $60/player." },

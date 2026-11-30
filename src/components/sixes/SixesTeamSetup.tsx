@@ -136,7 +136,7 @@ const SixesTeamSetup: React.FC<SixesTeamSetupProps> = ({
   const canConfirm = teamA.length === 2 && teamB.length === 2;
 
   const stretchHoles = getStretchName(stretch, mode);
-  const gameModeLabel = mode === 'threes' ? "3's" : "6's";
+  const gameModeLabel = mode === 'nines' ? "9's" : mode === 'threes' ? "3's" : "6's";
 
   return (
     <div className="bg-card rounded-2xl shadow-lg border border-primary/30 p-4 space-y-4">

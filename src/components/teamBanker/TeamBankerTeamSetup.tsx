@@ -115,8 +115,9 @@ const TeamBankerTeamSetup: React.FC<TeamBankerTeamSetupProps> = ({
   const canConfirm = teamA.length === 2 && teamB.length === 2;
 
   const startHole = getTeamBankerStretchStartHole(stretch, mode);
-  const modeLabel = mode === 'eighteen' ? 'Full Round' : mode === 'threes' ? "3's" : "6's";
+  const modeLabel = mode === 'eighteen' ? 'Full Round' : mode === 'nines' ? "9's" : mode === 'threes' ? "3's" : "6's";
   const holeRange = mode === 'eighteen' ? 'Holes 1-18' : 
+    mode === 'nines' ? `Holes ${startHole}-${startHole + 8}` :
     mode === 'threes' ? `Holes ${startHole}-${startHole + 2}` : 
     `Holes ${startHole}-${startHole + 5}`;
 

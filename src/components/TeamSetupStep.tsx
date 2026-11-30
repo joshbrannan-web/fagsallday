@@ -41,7 +41,7 @@ const TeamSetupStep: React.FC<TeamSetupStepProps> = ({
   const [sixesAllowPresses, setSixesAllowPresses] = useState(
     sixesGame?.config?.sixes?.allowPresses ?? false
   );
-  const [sixesMode, setSixesMode] = useState<'sixes' | 'threes'>(
+  const [sixesMode, setSixesMode] = useState<'sixes' | 'threes' | 'nines'>(
     sixesGame?.config?.sixes?.mode ?? 'sixes'
   );
 
@@ -168,8 +168,8 @@ const TeamSetupStep: React.FC<TeamSetupStepProps> = ({
     onConfirm(initialGameData);
   };
 
-  const getStretchHolesDisplay = (mode: 'sixes' | 'threes') => {
-    return mode === 'threes' ? 'Holes 1-3' : 'Holes 1-6';
+  const getStretchHolesDisplay = (mode: 'sixes' | 'threes' | 'nines') => {
+    return mode === 'nines' ? 'Holes 1-9' : mode === 'threes' ? 'Holes 1-3' : 'Holes 1-6';
   };
 
   const renderTeamSection = (
@@ -188,7 +188,7 @@ const TeamSetupStep: React.FC<TeamSetupStepProps> = ({
           <h3 className="text-xl font-bold text-foreground">{gameName}</h3>
         </div>
         <p className="text-sm text-muted-foreground">
-          Stretch 1: {gameName === "6's or 3's" ? getStretchHolesDisplay(sixesMode) : 'Holes 1-6'}
+          Stretch 1: {gameName === "6's / 3's / 9's" ? getStretchHolesDisplay(sixesMode) : gameName === 'Team Banker' ? `Holes 1-${teamBankerGame?.config.teamBanker?.mode === 'eighteen' ? 18 : teamBankerGame?.config.teamBanker?.mode === 'nines' ? 9 : teamBankerGame?.config.teamBanker?.mode === 'threes' ? 3 : 6}` : 'Holes 1-6'}
         </p>
       </div>
 
@@ -358,28 +358,29 @@ const TeamSetupStep: React.FC<TeamSetupStepProps> = ({
       {/* 6's or 3's Team Setup */}
       {sixesGame && renderTeamSection(
         '🎲',
-        "6's or 3's",
+        "6's / 3's / 9's",
         sixesTeamA,
         setSixesTeamA,
         sixesTeamB,
         setSixesTeamB,
         <div className="space-y-3 pt-2 border-t border-border">
           {/* Game Mode Toggle */}
-          <div className="flex items-center justify-between px-3 py-2 bg-muted rounded-xl">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-muted rounded-xl">
             <div>
               <Label className="text-sm font-medium">Game Mode</Label>
               <p className="text-xs text-muted-foreground">
-                {sixesMode === 'sixes' ? '3 stretches of 6 holes' : '6 stretches of 3 holes'}
+                {sixesMode === 'nines' ? '2 stretches of 9 holes' : sixesMode === 'sixes' ? '3 stretches of 6 holes' : '6 stretches of 3 holes'}
               </p>
             </div>
             <ToggleGroup 
               type="single" 
               value={sixesMode} 
-              onValueChange={(v) => v && setSixesMode(v as 'sixes' | 'threes')}
+              onValueChange={(v) => v && setSixesMode(v as 'sixes' | 'threes' | 'nines')}
               className="bg-background rounded-lg p-1"
             >
               <ToggleGroupItem value="sixes" className="px-3 py-1.5 text-sm font-bold">6's</ToggleGroupItem>
               <ToggleGroupItem value="threes" className="px-3 py-1.5 text-sm font-bold">3's</ToggleGroupItem>
+              <ToggleGroupItem value="nines" className="px-3 py-1.5 text-sm font-bold">9's</ToggleGroupItem>
             </ToggleGroup>
           </div>
 
@@ -404,7 +405,7 @@ const TeamSetupStep: React.FC<TeamSetupStepProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center justify-between px-3 py-2 bg-muted rounded-xl">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-muted rounded-xl">
             <div>
               <Label htmlFor="sixes-second-ball" className="text-sm font-medium">2nd Ball Tiebreaker</Label>
               <p className="text-xs text-muted-foreground">If 1st balls tie, 2nd lowest net wins</p>
@@ -416,7 +417,7 @@ const TeamSetupStep: React.FC<TeamSetupStepProps> = ({
             />
           </div>
 
-          <div className="flex items-center justify-between px-3 py-2 bg-muted rounded-xl">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-muted rounded-xl">
             <div>
               <Label htmlFor="sixes-allow-presses" className="text-sm font-medium">Allow Presses</Label>
               <p className="text-xs text-muted-foreground">Double-or-nothing when behind</p>
@@ -452,7 +453,7 @@ const TeamSetupStep: React.FC<TeamSetupStepProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center justify-between px-3 py-2 bg-muted rounded-xl">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-muted rounded-xl">
             <div>
               <Label className="text-sm font-medium">2nd Ball Tiebreaker</Label>
               <p className="text-xs text-muted-foreground">If 1st balls tie, compare 2nd balls</p>

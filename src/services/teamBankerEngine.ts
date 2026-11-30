@@ -1,9 +1,10 @@
 import { Round, GameSettings, GameResult, Player } from "../types";
 import { calculateStrokesReceived } from "./gameEngine";
+import { isMutualBirdie, isMutualBirdieMultiplierOn } from "../lib/mutualBirdie";
 import { getPlayedHoles, getPlayOrder, getHoleByPlayOrder } from "../lib/holeOrder";
 
 // Types
-export type TeamBankerMode = 'eighteen' | 'sixes' | 'threes';
+export type TeamBankerMode = 'eighteen' | 'nines' | 'sixes' | 'threes';
 export type TeamBankerStretch = 1 | 2 | 3 | 4 | 5 | 6;
 
 // Team assignment metadata interface
@@ -24,6 +25,7 @@ const roundStart = (round: Round): number => (round as any).startHole || 1;
 
 const stretchSize = (mode: TeamBankerMode): number => {
   if (mode === 'eighteen') return 18;
+  if (mode === 'nines') return 9;
   if (mode === 'threes') return 3;
   return 6;
 };
@@ -58,12 +60,14 @@ export const getTeamBankerStretchStartHole = (stretch: TeamBankerStretch, mode: 
 
 export const getTeamBankerTotalStretches = (mode: TeamBankerMode): number => {
   if (mode === 'eighteen') return 1;
+  if (mode === 'nines') return 2;
   if (mode === 'threes') return 6;
   return 3;
 };
 
 export const getTeamBankerAllStretches = (mode: TeamBankerMode): TeamBankerStretch[] => {
   if (mode === 'eighteen') return [1];
+  if (mode === 'nines') return [1, 2];
   if (mode === 'threes') return [1, 2, 3, 4, 5, 6];
   return [1, 2, 3];
 };
@@ -229,7 +233,11 @@ export const calculateTeamBanker = (round: Round, game: GameSettings): GameResul
       let scoreMultiplier = 1;
       if (eagleMultiplier > 1 && bestToPar <= -2) {
         scoreMultiplier = eagleMultiplier;
-      } else if (birdieMultiplier > 1 && bestToPar === -1) {
+      } else if (
+        birdieMultiplier > 1 && bestToPar === -1 &&
+        (!isMutualBirdie(teamA.map(pid => holeScores[pid]), teamB.map(pid => holeScores[pid]), hole.par) ||
+          isMutualBirdieMultiplierOn(holeMultData))
+      ) {
         scoreMultiplier = birdieMultiplier;
       }
 

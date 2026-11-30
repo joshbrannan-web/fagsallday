@@ -33,7 +33,7 @@ const SixesStretchSummary: React.FC<SixesStretchSummaryProps> = ({ round, game, 
   };
   
   const stretchName = getStretchName(stretch, mode);
-  const gameModeLabel = mode === 'threes' ? "3's" : "6's";
+  const gameModeLabel = mode === 'nines' ? "9's" : mode === 'threes' ? "3's" : "6's";
   
   // Determine winner
   let winnerTeam: 'A' | 'B' | 'PUSH' = 'PUSH';
