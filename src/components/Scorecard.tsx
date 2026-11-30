@@ -15,6 +15,7 @@ import GameRoundTotals from './GameRoundTotals';
 import ScorecardImage, { ScorecardImageHandle } from './ScorecardImage';
 import { GameType, GameSettings, Player, HoleScores, GameData, Hole, WolfHoleData, FBOPressState, SixesPressState } from '../types';
 import { toast } from 'sonner';
+import { sumScorecardHoleMoney } from '@/lib/scorecardMoney';
 
 // FBO Segment Results Component
 interface FBOSegmentResultsProps {
@@ -1062,11 +1063,15 @@ const Scorecard: React.FC = () => {
                       );
                     })}
                     <td className="px-2 pb-2">
+                      <span className={`font-mono font-bold ${sumScorecardHoleMoney(holePnL, player.id, activeHoles) > 0 ? 'text-success' : sumScorecardHoleMoney(holePnL, player.id, activeHoles) < 0 ? 'text-destructive' : 'text-muted-foreground'}`}>
+                        {sumScorecardHoleMoney(holePnL, player.id, activeHoles) < 0 ? '-$' : sumScorecardHoleMoney(holePnL, player.id, activeHoles) > 0 ? '+$' : '$'}{Math.abs(sumScorecardHoleMoney(holePnL, player.id, activeHoles))}
+                      </span>
+                    </td>
+                    <td className="px-2 pb-2 border-l border-border">
                       <span className={`font-mono font-bold ${(roundTotals[player.id] || 0) >= 0 ? 'text-success' : 'text-destructive'}`}>
                         ${roundTotals[player.id] || 0}
                       </span>
                     </td>
-                    <td className="px-2 pb-2 border-l border-border"></td>
                   </tr>
                 </React.Fragment>
               ))}
